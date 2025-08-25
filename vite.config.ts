@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  test: {
+    globals: true,
+    // Use browser mode by default
+    // browser: {
+    //   enabled: true,
+    //   name: 'chromium',
+    //   provider: 'playwright',
+    // },
+    // Fallback to jsdom if browser mode disabled
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
+  },
+});
